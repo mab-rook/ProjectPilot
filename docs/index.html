@@ -3,173 +3,285 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ProjectPilot</title>
+  <title>ProjectPilot · Defence practice on WhatsApp for final-year students</title>
   <meta name="description" content="ProjectPilot is a WhatsApp assistant for final-year students. It does not write your project. It reads your own words and asks what a defence panel could ask. Idea in development.">
+  <meta name="theme-color" content="#24408e">
+  <meta property="og:type" content="website">
   <meta property="og:title" content="ProjectPilot">
   <meta property="og:description" content="Hear the panel's questions before the panel asks them. A WhatsApp assistant for final-year students. Idea in development.">
+  <meta property="og:url" content="https://mab-rook.github.io/ProjectPilot/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324408e'/%3E%3Cpath d='M9 22l7-13 7 13-7-3z' fill='%23fff'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="vendor/bootstrap.min.css">
   <link rel="stylesheet" href="css/site.css">
 </head>
-<body data-bs-spy="scroll" data-bs-target="#rail-nav" data-bs-offset="120" tabindex="0">
+<body data-bs-spy="scroll" data-bs-target="#site-nav" data-bs-root-margin="0px 0px -60%" tabindex="0">
 
-<div class="shell">
+<a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
 
-  <!-- Left rail (desktop). The links are the real sections of this page. -->
-  <aside class="rail" aria-label="Page sections">
-    <div>
-      <a class="wordmark" href="#top"><i aria-hidden="true"></i>ProjectPilot</a>
-      <div class="tag">Idea in development.<br>Individual entry, RAIN Ideathon 2026.</div>
-    </div>
-    <nav id="rail-nav" class="nav flex-column" aria-label="Sections">
-      <a class="nav-link" href="#try">Try it on your text</a>
-      <a class="nav-link" href="#status">What works today</a>
-      <a class="nav-link" href="#chat">A sample chat</a>
-      <a class="nav-link" href="#evidence">What students said</a>
-      <a class="nav-link" href="#money">How it could earn</a>
-      <a class="nav-link" href="#limits">What it will not do</a>
-      <a class="nav-link" href="#faq">Questions</a>
-    </nav>
-    <div class="foot">
-      <a class="btn btn-primary w-100 mb-3" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the 2-minute survey</a>
-      Built by Mubarak Alaka.
-    </div>
-  </aside>
-
-  <!-- Top bar (phone and tablet) -->
-  <header class="topbar">
-    <a class="wordmark" href="#top"><i aria-hidden="true"></i>ProjectPilot</a>
-    <a class="btn btn-primary" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the survey</a>
-  </header>
-
-  <main id="top">
-
-    <!-- HERO: the demo is the first thing on the page -->
-    <section class="band hero" id="try" aria-labelledby="h-hero">
-      <div class="inner">
-        <div class="row g-4 g-xl-5 align-items-start">
-          <div class="col-xl-5">
-            <p class="eyebrow mb-0">For final-year students, on WhatsApp</p>
-            <h1 id="h-hero">Hear the panel's questions before the panel asks them.</h1>
-            <p class="lede">ProjectPilot does not write your project. It reads a paragraph you wrote and asks what a defence panel could ask about it.</p>
-            <div class="d-flex flex-wrap gap-2 mt-3">
-              <a class="btn btn-primary" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the 2-minute survey</a>
-              <a class="btn btn-outline-primary" href="#status">What is built so far</a>
-            </div>
-            <div class="badge-row" aria-label="Status">
-              <span class="chip">Idea in development</span>
-              <span class="chip">Not live on WhatsApp yet</span>
-              <span class="chip">Rules, not AI, in this demo</span>
-            </div>
-          </div>
-
-          <div class="col-xl-7">
-            <div class="demo">
-              <div class="demo-head">
-                <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
-                <span class="eyebrow">Mock defence · demo</span>
-              </div>
-              <div class="demo-body">
-                <label for="para" class="form-label fw-semibold mb-1">Paste a paragraph from your project</label>
-                <textarea id="para" class="form-control" rows="5">We collected data with a questionnaire from a sample of 120 final-year students. The Naive Bayes classifier reached an accuracy of 84.5% on the test set. Our objectives were to measure attendance and predict grades.</textarea>
-                <div class="d-flex flex-wrap align-items-center gap-2 mt-2">
-                  <button id="ask" type="button" class="btn btn-primary">Ask me like a panel</button>
-                  <button id="reset-example" type="button" class="btn btn-link px-1">Use the example again</button>
-                </div>
-                <p class="hint mt-2 mb-0">The text above is an example paragraph. Replace it with your own. Everything runs in your browser, nothing is sent anywhere. This demo works with fixed rules that look for words such as "sample", "questionnaire" and "accuracy". It does not use AI.</p>
-                <p id="err" class="err mb-0" role="alert"></p>
-                <ol id="qlist" class="qlist" aria-live="polite"></ol>
-              </div>
-            </div>
-          </div>
-        </div>
+<!-- ================= HEADER ================= -->
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand brand" href="#top">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22l7-13 7 13-7-3z" fill="currentColor"/></svg></span>
+        ProjectPilot
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-nav">
+        <ul class="navbar-nav mx-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="#demo">Try the demo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
+          <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
+          <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-nav" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the survey</a>
       </div>
-    </section>
+    </div>
+  </nav>
+</header>
 
-    <!-- STATUS -->
-    <section class="band wash" id="status" aria-labelledby="h-status">
-      <div class="inner">
-        <p class="eyebrow mb-1">Build status</p>
-        <h2 id="h-status" class="mb-3">What works today, and what does not</h2>
-        <p class="measure">This is one person's entry, so this table says plainly what has been built and checked, and what has not.</p>
-        <div class="table-responsive">
-          <table class="table status-table align-middle">
-            <thead><tr><th scope="col">Part</th><th scope="col">State</th><th scope="col">What that means</th></tr></thead>
-            <tbody>
-              <tr><td>This page and the demo above</td><td><span class="pill ok">Built</span></td><td>Open it and use it. It runs in your browser.</td></tr>
-              <tr><td>Panel-question rules</td><td><span class="pill ok">Built, tested</span></td><td>One rule file shared by this page and the bot. Covered by automated tests.</td></tr>
-              <tr><td>WhatsApp bot code: menu, topic check, mock defence, supervisor notes</td><td><span class="pill ok">Built, tested</span></td><td>Checked with simulated WhatsApp messages in the shapes Meta documents, including the signature check and repeated deliveries.</td></tr>
-              <tr><td>Connection to a real WhatsApp number</td><td><span class="pill no">Not done</span></td><td>The bot has not yet answered a real student on WhatsApp. It needs a Meta app, a phone number and a hosting address.</td></tr>
-              <tr><td>AI feedback on a student's answers</td><td><span class="pill warn">Written, not run live</span></td><td>The code is written from the API documentation and tested against a fake server only. It is switched off by default. The demo above does not use it.</td></tr>
-              <tr><td>Chapter-by-chapter guide, method and data-analysis explainers</td><td><span class="pill no">Not built</span></td><td>Planned. Nothing to try yet.</td></tr>
-              <tr><td>Pilot with real students</td><td><span class="pill no">Not started</span></td><td>The only contact with students so far is a short survey.</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
+<main id="main">
 
-    <!-- SAMPLE CHAT -->
-    <section class="band" id="chat" aria-labelledby="h-chat">
-      <div class="inner">
-        <div class="row g-4 g-xl-5">
-          <div class="col-lg-6">
-            <p class="eyebrow mb-1">Sample chat</p>
-            <h2 id="h-chat" class="mb-3">What the bot sends back</h2>
-            <p class="measure">Every bot message on the right is the real output of the bot code, run on the example paragraph. The student side is typed by the author. It is not a real student.</p>
-            <p class="measure">The bot only uses text and three reply buttons. It sends nothing until the student writes first.</p>
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="h-hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="badge-soft"><span class="dot"></span>Idea in development · RAIN Ideathon 2026</span>
+          <h1 id="h-hero" class="display-title">Hear the panel's questions <span class="hl">before the panel asks them.</span></h1>
+          <p class="lead-text">ProjectPilot is a WhatsApp assistant for final-year students. It does not write your project. It reads a paragraph you wrote and asks what a defence panel could ask about it.</p>
+          <div class="d-flex flex-wrap gap-3 mt-4">
+            <a class="btn btn-primary btn-lg" href="#demo">Try the demo</a>
+            <a class="btn btn-outline-primary btn-lg" href="#how">See how it works</a>
           </div>
-          <div class="col-lg-6">
-            <div class="phone" role="img" aria-label="Sample WhatsApp chat with ProjectPilot, described in the text next to it">
-              <div class="phone-top">ProjectPilot <span>sample run</span></div>
+          <ul class="hero-points">
+            <li>Runs in WhatsApp, where students already are</li>
+            <li>Questions come from your own words</li>
+            <li>Never writes the work for you</li>
+          </ul>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="phone-wrap">
+            <div class="phone" role="img" aria-label="Sample WhatsApp chat with ProjectPilot. The student pastes a paragraph and the bot asks a panel question about the sample size.">
+              <div class="phone-top">
+                <span class="avatar" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22l7-13 7 13-7-3z" fill="currentColor"/></svg></span>
+                <div><strong>ProjectPilot</strong><small>sample run</small></div>
+              </div>
               <div class="chat">
                 <div class="msg user">hi</div>
                 <div class="msg bot">ProjectPilot here. I help you prepare your final-year project. I do not write it for you.
 
 What do you need?<div class="btns"><span>Check my topic</span><span>Mock defence</span><span>Supervisor notes</span></div></div>
-                <div class="msg user">[taps] Mock defence</div>
-                <div class="msg bot">Paste one paragraph from your project, a few sentences long. I will ask what a panel could ask about it, using your own words.</div>
-                <div class="msg user">We collected data with a questionnaire from a sample of 120 final-year students. The Naive Bayes classifier reached an accuracy of 84.5% on the test set. Our objectives were to measure attendance and predict grades.</div>
-                <div class="msg bot">I found 4 questions. Answer each one the way you would in the room.
-
-Question 1 of 4
-You wrote &quot;sample of 120&quot;. How did you decide on that number, and what would change if it were half?
-
-(Why this question: You mention a sample or respondents.)</div>
-                <div class="msg user">I chose 120 because that was the number of students in the department who agreed to take part.</div>
-                <div class="msg bot">Quick check (rules, not AI):
-- This has a reason, some length and a number. Say it aloud once and keep it under a minute.</div>
-                <div class="msg bot">Question 2 of 4
-Who checked your questionnaire before you used it, and how do you know it measures what you meant?
-
-(Why this question: You used a questionnaire or survey.)</div>
+                <div class="msg user">Mock defence</div>
+                <div class="msg user">We collected data with a questionnaire from a sample of 120 final-year students…</div>
+                <div class="msg bot">Question 1 of 4
+You wrote "sample of 120". How did you decide on that number, and what would change if it were half?</div>
               </div>
             </div>
-            <p class="chat-note">Sample run of the bot code. Not a real student.</p>
+            <p class="caption">Bot replies are real output of the bot code. The student side is typed by the author.</p>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- EVIDENCE -->
-    <section class="band wash" id="evidence" aria-labelledby="h-evidence">
-      <div class="inner">
-        <p class="eyebrow mb-1">Survey · 9 answers · as of 18 December 2026</p>
-        <h2 id="h-evidence" class="mb-3">What the first 9 students said</h2>
-        <p class="measure">All 9 are university students. This is a small group, so these are counts, not percentages, and they are not proof. The survey is still open.</p>
+  <!-- ================= TRUST STRIP ================= -->
+  <section class="strip" aria-label="Key facts">
+    <div class="container">
+      <div class="row text-center g-4">
+        <div class="col-6 col-md-3"><div class="stat-num">3</div><div class="stat-label">Tools in one chat</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">20</div><div class="stat-label">Automated bot tests</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">5 of 9</div><div class="stat-label">Surveyed students would definitely use it</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">0</div><div class="stat-label">Chapters it will write for you</div></div>
+      </div>
+    </div>
+  </section>
 
-        <div class="row gy-5 gx-lg-5 mt-1">
-          <div class="col-lg-6">
-            <h3 class="h6 eyebrow mb-3">Would you use it?</h3>
+  <!-- ================= HOW IT WORKS ================= -->
+  <section class="section" id="how" aria-labelledby="h-how">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">How it works</p>
+        <h2 id="h-how">Three steps, all inside WhatsApp</h2>
+        <p>No app to install and no account to create. The student writes first, and the bot only replies.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="step">
+            <span class="step-n">1</span>
+            <h3>Send "hi"</h3>
+            <p>The bot replies with a menu of three buttons: check my topic, mock defence and supervisor notes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <span class="step-n">2</span>
+            <h3>Paste your own paragraph</h3>
+            <p>Take a few sentences from your methodology, results or objectives, exactly as you wrote them.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="step">
+            <span class="step-n">3</span>
+            <h3>Answer like you are in the room</h3>
+            <p>The bot asks one panel question at a time, quotes the words it came from, and gives quick feedback on each answer.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="section section-alt" id="features" aria-labelledby="h-features">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Features</p>
+        <h2 id="h-features">Built for the hard parts of the final year</h2>
+        <p>Each tool works on what the student has already written or been told. None of them produce the work.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <article class="card feature h-100">
+            <div class="card-body">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9 9h.01M12 9h.01M15 9h.01"/></svg></span>
+              <h3>Mock defence</h3>
+              <p>Up to four panel-style questions drawn from your paragraph, asked one at a time, with the reason for each question shown.</p>
+              <span class="tag ok">Built and tested</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card feature h-100">
+            <div class="card-body">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+              <h3>Topic check</h3>
+              <p>Checks a proposed topic for a clear action, a clear group or place, and whether the scope looks too wide, then asks two follow-up questions.</p>
+              <span class="tag ok">Built and tested</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card feature h-100">
+            <div class="card-body">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+              <h3>Supervisor notes</h3>
+              <p>Keep every supervisor comment in one list. Add a note, mark it done, list what is left, or clear the list.</p>
+              <span class="tag ok">Built and tested</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card feature h-100">
+            <div class="card-body">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8H20l-4.9 3.6 1.9 5.8L12 14.6l-4.9 3.6 1.9-5.8L4 8.8h6.1z"/></svg></span>
+              <h3>AI feedback on answers</h3>
+              <p>Optional comments on a student's answer. It never writes an answer. If the call fails, the bot falls back to its rule-based check.</p>
+              <span class="tag warn">Written, not run live</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card feature h-100">
+            <div class="card-body">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
+              <h3>Chapter guide</h3>
+              <p>A chapter-by-chapter guide with plain explainers on research methods and data analysis.</p>
+              <span class="tag no">Planned</span>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <article class="card feature h-100">
+            <div class="card-body">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
+              <h3>Secure by design</h3>
+              <p>Every incoming message is checked against Meta's signature, and repeated deliveries are ignored.</p>
+              <span class="tag ok">Built and tested</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= DEMO ================= -->
+  <section class="section" id="demo" aria-labelledby="h-demo">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-4">
+          <p class="kicker">Live demo</p>
+          <h2 id="h-demo">Try it on your own text</h2>
+          <p class="text-body-secondary">Paste a paragraph from your project and get the questions a panel could ask. You can type an answer to each one and get a quick check.</p>
+          <ul class="checklist">
+            <li>Runs in your browser. Nothing is sent anywhere.</li>
+            <li>Uses the same rule file as the WhatsApp bot.</li>
+            <li>Fixed rules, not AI. It looks for words such as "sample", "questionnaire" and "accuracy".</li>
+          </ul>
+        </div>
+        <div class="col-lg-8">
+          <div class="demo">
+            <div class="demo-head">
+              <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+              <span class="demo-title">Mock defence</span>
+              <span class="tag ok">Demo</span>
+            </div>
+            <div class="demo-body">
+              <label for="para" class="form-label fw-semibold">Paste a paragraph from your project</label>
+              <textarea id="para" class="form-control" rows="5">We collected data with a questionnaire from a sample of 120 final-year students. The Naive Bayes classifier reached an accuracy of 84.5% on the test set. Our objectives were to measure attendance and predict grades.</textarea>
+              <div class="d-flex flex-wrap align-items-center gap-2 mt-3">
+                <button id="ask" type="button" class="btn btn-primary">Ask me like a panel</button>
+                <button id="reset-example" type="button" class="btn btn-link">Use the example again</button>
+              </div>
+              <p id="err" class="err mb-0" role="alert"></p>
+              <ol id="qlist" class="qlist" aria-live="polite"></ol>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESEARCH ================= -->
+  <section class="section section-alt" id="research" aria-labelledby="h-research">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Student research</p>
+        <h2 id="h-research">What the first 9 students said</h2>
+        <p>Survey answers as of 18 December 2026. All 9 are university students. It is a small group, so these are counts, not percentages, and they are not proof. The survey is still open.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <div class="card panel h-100"><div class="card-body">
+            <h3>Would you use it?</h3>
             <div class="bars">
               <div class="bar-row"><span>Definitely</span><span class="bar-track"><b style="width:55.6%"></b></span><span class="n">5 of 9</span></div>
               <div class="bar-row"><span>Maybe</span><span class="bar-track"><b style="width:33.3%"></b></span><span class="n">3 of 9</span></div>
               <div class="bar-row"><span>No</span><span class="bar-track"><b style="width:11.1%"></b></span><span class="n">1 of 9</span></div>
             </div>
-
-            <h3 class="h6 eyebrow mt-5 mb-3">Hardest part (up to two each)</h3>
+          </div></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card panel h-100"><div class="card-body">
+            <h3>Have you paid anyone for project help?</h3>
+            <div class="bars">
+              <div class="bar-row"><span>No</span><span class="bar-track"><b style="width:88.9%"></b></span><span class="n">8 of 9</span></div>
+              <div class="bar-row"><span>Yes</span><span class="bar-track"><b style="width:11.1%"></b></span><span class="n">1 of 9</span></div>
+            </div>
+            <p class="note">The one "yes" paid for analysis or guidance. Nobody paid for someone to write the project.</p>
+          </div></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card panel h-100"><div class="card-body">
+            <h3>Hardest part <span class="sub">(up to two each)</span></h3>
             <div class="bars">
               <div class="bar-row"><span>Literature review</span><span class="bar-track"><b style="width:33.3%"></b></span><span class="n">3 of 9</span></div>
               <div class="bar-row"><span>Writing</span><span class="bar-track"><b style="width:33.3%"></b></span><span class="n">3 of 9</span></div>
@@ -178,141 +290,230 @@ Who checked your questionnaire before you used it, and how do you know it measur
               <div class="bar-row"><span>Data analysis</span><span class="bar-track"><b style="width:22.2%"></b></span><span class="n">2 of 9</span></div>
               <div class="bar-row"><span>Supervisor feedback</span><span class="bar-track"><b style="width:22.2%"></b></span><span class="n">2 of 9</span></div>
             </div>
-          </div>
-
-          <div class="col-lg-6">
-            <h3 class="h6 eyebrow mb-3">Have you paid anyone for project help?</h3>
-            <div class="bars">
-              <div class="bar-row"><span>No</span><span class="bar-track"><b style="width:88.9%"></b></span><span class="n">8 of 9</span></div>
-              <div class="bar-row"><span>Yes</span><span class="bar-track"><b style="width:11.1%"></b></span><span class="n">1 of 9</span></div>
-            </div>
-            <p class="small text-secondary mt-2">The one "yes" paid for analysis or guidance. Nobody paid for someone to write the project.</p>
-
-            <h3 class="h6 eyebrow mt-5 mb-3">Price they would pay (their own words)</h3>
+          </div></div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card panel h-100"><div class="card-body">
+            <h3>Price they would pay <span class="sub">(their own words)</span></h3>
             <div class="bars">
               <div class="bar-row"><span>₦5,000 or less</span><span class="bar-track"><b style="width:66.7%"></b></span><span class="n">6 of 9</span></div>
               <div class="bar-row"><span>More than ₦5,000</span><span class="bar-track"><b style="width:22.2%"></b></span><span class="n">2 of 9</span></div>
               <div class="bar-row"><span>Did not understand</span><span class="bar-track"><b style="width:11.1%"></b></span><span class="n">1 of 9</span></div>
             </div>
-            <p class="small text-secondary mt-2">One of the six wrote ₦0.</p>
-
-            <h3 class="h6 eyebrow mt-5 mb-3">Comments, as written</h3>
-            <blockquote class="say">"I will appreciate if I can see the WhatsApp Assistant."</blockquote>
-            <blockquote class="say">"It should be better than chatgpt."</blockquote>
-          </div>
+            <p class="note">One of the six wrote ₦0.</p>
+          </div></div>
         </div>
       </div>
-    </section>
 
-    <!-- MONEY -->
-    <section class="band" id="money" aria-labelledby="h-money">
-      <div class="inner">
-        <p class="eyebrow mb-1">Business side</p>
-        <h2 id="h-money" class="mb-3">How it could earn. Neither way is tested yet.</h2>
-        <div class="twocol">
-          <div>
-            <h3 class="h5">A low one-time fee from the student</h3>
-            <p>The survey points to a low price. 6 of 9 named ₦5,000 or less, and only 1 of 9 has paid anyone for project help before. So the student price has to stay small, and no one has paid yet.</p>
-          </div>
-          <div>
-            <h3 class="h5">A licence for a department</h3>
-            <p>A department could pay for a whole class and see where its students are stuck. This is an idea. No department has been asked.</p>
-          </div>
+      <div class="row g-4 mt-1">
+        <div class="col-md-6">
+          <figure class="quote-card">
+            <blockquote>"I will appreciate if I can see the WhatsApp Assistant."</blockquote>
+            <figcaption>Survey respondent</figcaption>
+          </figure>
+        </div>
+        <div class="col-md-6">
+          <figure class="quote-card">
+            <blockquote>"It should be better than chatgpt."</blockquote>
+            <figcaption>Survey respondent</figcaption>
+          </figure>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- LIMITS -->
-    <section class="band wash" id="limits" aria-labelledby="h-limits">
-      <div class="inner">
-        <p class="eyebrow mb-1">Boundaries</p>
-        <h2 id="h-limits" class="mb-3">What it will and will not do</h2>
-        <div class="twocol">
-          <div>
-            <h3 class="h5">It will</h3>
-            <ul class="plain-list">
+  <!-- ================= ROADMAP ================= -->
+  <section class="section" id="roadmap" aria-labelledby="h-roadmap">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Roadmap</p>
+        <h2 id="h-roadmap">What works today, and what does not</h2>
+        <p>This is one person's entry, so this list says plainly what has been built and checked, and what has not.</p>
+      </div>
+      <div class="card panel"><div class="table-responsive">
+        <table class="table status-table align-middle mb-0">
+          <thead><tr><th scope="col">Part</th><th scope="col">Status</th><th scope="col">What that means</th></tr></thead>
+          <tbody>
+            <tr><td>This page and the demo</td><td><span class="tag ok">Built</span></td><td>Open it and use it. It runs in your browser.</td></tr>
+            <tr><td>Panel-question rules</td><td><span class="tag ok">Built, tested</span></td><td>One rule file shared by this page and the bot. Covered by automated tests.</td></tr>
+            <tr><td>WhatsApp bot: menu, topic check, mock defence, supervisor notes</td><td><span class="tag ok">Built, tested</span></td><td>Checked with simulated WhatsApp messages in the shapes Meta documents, including the signature check and repeated deliveries.</td></tr>
+            <tr><td>Connection to a real WhatsApp number</td><td><span class="tag no">Not done</span></td><td>The bot has not yet answered a real student on WhatsApp. It needs a Meta app, a phone number and a hosting address.</td></tr>
+            <tr><td>AI feedback on answers</td><td><span class="tag warn">Not run live</span></td><td>Written from the API documentation and tested against a fake server only. Off by default. The demo does not use it.</td></tr>
+            <tr><td>Chapter guide, method and data-analysis explainers</td><td><span class="tag no">Not built</span></td><td>Planned. Nothing to try yet.</td></tr>
+            <tr><td>Pilot with real students</td><td><span class="tag no">Not started</span></td><td>The only contact with students so far is a short survey.</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ================= BUSINESS MODEL + PRINCIPLES ================= -->
+  <section class="section section-alt" id="model" aria-labelledby="h-model">
+    <div class="container">
+      <div class="section-head">
+        <p class="kicker">Business model</p>
+        <h2 id="h-model">How it could earn</h2>
+        <p>Two possible routes. Neither has been tested yet.</p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card plan h-100"><div class="card-body">
+            <p class="plan-for">For students</p>
+            <h3>Low one-time fee</h3>
+            <p>The survey points to a low price: 6 of 9 named ₦5,000 or less, and only 1 of 9 has paid anyone for project help before. So the student price has to stay small, and no one has paid yet.</p>
+          </div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="card plan h-100"><div class="card-body">
+            <p class="plan-for">For departments</p>
+            <h3>Department licence</h3>
+            <p>A department could pay for a whole class and see where its students get stuck. This is an idea. No department has been asked.</p>
+          </div></div>
+        </div>
+      </div>
+
+      <div class="section-head mt-5 pt-3">
+        <p class="kicker">Principles</p>
+        <h2>What it will and will not do</h2>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6">
+          <div class="card panel h-100"><div class="card-body">
+            <h3 class="text-success-emphasis">It will</h3>
+            <ul class="icon-list yes">
               <li>Ask questions drawn from the student's own words.</li>
               <li>Check a topic for a clear action, a clear group or place, and whether it looks too wide.</li>
               <li>Keep a student's supervisor comments in one list.</li>
               <li>Say which questions came from which words.</li>
             </ul>
-          </div>
-          <div>
-            <h3 class="h5">It will not</h3>
-            <ul class="plain-list">
+          </div></div>
+        </div>
+        <div class="col-md-6">
+          <div class="card panel h-100"><div class="card-body">
+            <h3 class="text-danger-emphasis">It will not</h3>
+            <ul class="icon-list no">
               <li>Write a chapter, an abstract or a reference list.</li>
               <li>Make up data or results.</li>
               <li>Replace the student's supervisor.</li>
               <li>Promise a grade or a pass.</li>
             </ul>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" aria-labelledby="h-faq">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <p class="kicker">FAQ</p>
+          <h2 id="h-faq">Frequently asked questions</h2>
+          <p class="text-body-secondary">Something else on your mind? Leave it in the survey's comment box.</p>
+        </div>
+        <div class="col-lg-8">
+          <div class="accordion" id="faq-list">
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="true" aria-controls="f1">How is this different from ChatGPT?</button></h3>
+              <div id="f1" class="accordion-collapse collapse show" data-bs-parent="#faq-list"><div class="accordion-body">A general chatbot can already do some of this if you prompt it well. ProjectPilot's bet is different: students already live in WhatsApp, and a tool that asks them questions and keeps their supervisor notes between sessions gets used more than one they have to remember to open. That bet has not been tested with real students yet.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">Does it write my project?</button></h3>
+              <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">No. It asks questions about what you wrote. The work stays yours.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">Where does my text go?</button></h3>
+              <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">On this page, nowhere. The demo runs in your browser. In the WhatsApp bot, the code saves each student's place in the conversation, their supervisor notes and the paragraph they pasted, in a file on the server. There is no privacy policy written yet, and there should be one before real students use it.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Is it on WhatsApp now?</button></h3>
+              <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Not yet. The bot code is written and tested with simulated messages. It has not been connected to a real WhatsApp number.</div></div>
+            </div>
+            <div class="accordion-item">
+              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">Who is behind it?</button></h3>
+              <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Mubarak Alaka, who studied Computer Science at LAUTECH, working alone.</div></div>
+            </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- FAQ -->
-    <section class="band" id="faq" aria-labelledby="h-faq">
-      <div class="inner">
-        <p class="eyebrow mb-1">Questions</p>
-        <h2 id="h-faq" class="mb-4">Straight answers</h2>
-        <div class="accordion measure" id="faq-list" style="max-width:44rem">
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="false" aria-controls="f1">How is this different from ChatGPT?</button></h3>
-            <div id="f1" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">A general chatbot can already do some of this if you prompt it well. ProjectPilot's bet is different: students already live in WhatsApp, and a tool that asks them questions and keeps their supervisor notes between sessions gets used more than one they have to remember to open. That bet has not been tested with real students yet.</div></div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">Does it write my project?</button></h3>
-            <div id="f2" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">No. It asks questions about what you wrote. The work stays yours.</div></div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">Where does my text go?</button></h3>
-            <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">On this page, nowhere. The demo runs in your browser. In the WhatsApp bot, the code saves each student's place in the conversation, their supervisor notes and the paragraph they pasted, in a file on the server. There is no privacy policy written yet, and there should be one before real students use it.</div></div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Is it on WhatsApp now?</button></h3>
-            <div id="f4" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Not yet. The bot code is written and tested with simulated messages. It has not been connected to a real WhatsApp number.</div></div>
-          </div>
-          <div class="accordion-item">
-            <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f5" aria-expanded="false" aria-controls="f5">Who is behind it?</button></h3>
-            <div id="f5" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">Mubarak Alaka, who studied Computer Science at LAUTECH, working alone.</div></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA + footer -->
-    <section class="band cta" aria-labelledby="h-cta">
-      <div class="inner">
+  <!-- ================= CTA ================= -->
+  <section class="cta-wrap" aria-labelledby="h-cta">
+    <div class="container">
+      <div class="cta">
         <div class="row g-4 align-items-center">
-          <div class="col-md-8">
-            <h2 id="h-cta" class="mb-2">Are you in your final year, or just finished?</h2>
-            <p class="lede mb-0">Nine students have answered so far. Your answer changes the numbers on this page. It takes about two minutes.</p>
+          <div class="col-lg-8">
+            <h2 id="h-cta">Are you in your final year, or just finished?</h2>
+            <p class="mb-0">Nine students have answered so far. Your answer changes the numbers on this page. It takes about two minutes.</p>
           </div>
-          <div class="col-md-4 text-md-end">
-            <a class="btn btn-lg" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the survey</a>
+          <div class="col-lg-4 text-lg-end">
+            <a class="btn btn-light btn-lg" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the 2-minute survey</a>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="band" aria-label="About this entry">
-      <div class="inner">
-        <div class="author mb-3">
-          <img src="assets/mubarak.png" alt="Mubarak Alaka" width="72" height="72">
-          <div><strong>Mubarak Alaka</strong><br><span class="text-secondary">Studied Computer Science at LAUTECH. Individual entry.</span></div>
-        </div>
-        <footer class="small">
-          Entry for the Ideathon 2026 of The AI Academy Nigeria, which is sponsored by Meta, in collaboration with 3MTT, NITDA/NCAIR and FMCIDE, and implemented by RAIN. #TheAIAcademyNigeria<br>
-          ProjectPilot is one participant's idea. It is not an official product of any of those organisations.
-        </footer>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a class="brand brand-light" href="#top">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22l7-13 7 13-7-3z" fill="currentColor"/></svg></span>
+          ProjectPilot
+        </a>
+        <p class="mt-3">A WhatsApp assistant that helps final-year students prepare for their project defence, without writing the work for them.</p>
       </div>
-    </section>
-
-  </main>
-</div>
+      <div class="col-6 col-lg-2">
+        <h3>Product</h3>
+        <ul>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#demo">Live demo</a></li>
+          <li><a href="#roadmap">Roadmap</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h3>Project</h3>
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li><a href="#model">Business model</a></li>
+          <li><a href="https://github.com/mab-rook/ProjectPilot" target="_blank" rel="noopener">Source code</a></li>
+          <li><a href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Survey</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-4">
+        <h3>Built by</h3>
+        <div class="author">
+          <img src="assets/mubarak.png" alt="Mubarak Alaka" width="56" height="56">
+          <div><strong>Mubarak Alaka</strong><span>Studied Computer Science at LAUTECH. Individual entry.</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Entry for the Ideathon 2026 of The AI Academy Nigeria, which is sponsored by Meta, in collaboration with 3MTT, NITDA/NCAIR and FMCIDE, and implemented by RAIN. #TheAIAcademyNigeria</p>
+      <p>ProjectPilot is one participant's idea. It is not an official product of any of those organisations.</p>
+    </div>
+  </div>
+</footer>
 
 <script src="vendor/bootstrap.bundle.min.js"></script>
 <script src="js/panel.js"></script>
 <script src="js/demo.js"></script>
+<script>
+  // Close the mobile menu after a link is tapped.
+  document.querySelectorAll('#site-nav .nav-link').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var c = document.getElementById('site-nav');
+      if (c.classList.contains('show')) bootstrap.Collapse.getOrCreateInstance(c).hide();
+    });
+  });
+</script>
 </body>
 </html>
