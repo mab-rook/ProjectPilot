@@ -8,9 +8,10 @@ Entry for the RAIN / The AI Academy Nigeria Ideathon 2026, by Mubarak Alaka (ind
 
 | Folder | What it is |
 | --- | --- |
-| `docs/` | The landing page, built with Bootstrap 5.3.3 (vendored, no CDN needed for it). Includes a working demo. This folder is what GitHub Pages serves. |
+| `docs/` | The website, built with Bootstrap 5.3.3 (vendored, no CDN needed for it): landing page with a working demo, `guides.html` and `privacy.html`. This folder is what GitHub Pages serves. |
 | `bot/` | The WhatsApp bot (Node.js, Express). |
 | `tools/` | `make-transcript.js` runs the real bot flow and prints the sample chat used on the page. |
+| `render.yaml` | Hosting settings for Render (a Blueprint). |
 | `WORKFLOW.md` | The message flow, as a diagram. |
 
 ## Honest status
@@ -20,9 +21,12 @@ Entry for the RAIN / The AI Academy Nigeria Ideathon 2026, by Mubarak Alaka (ind
 | Landing page and demo | Built |
 | Panel-question rules (`docs/js/panel.js`, shared by page and bot) | Built, covered by tests |
 | Bot: webhook check, signature check, menu, topic check, mock defence, supervisor notes | Built, tested with simulated Meta payloads |
-| Real WhatsApp number connected | **Not done** |
+| Chapter guide, method and data-analysis explainers (`docs/js/guides.js`, shared by `guides.html` and the bot) | Built, tested. 17 guides, written by the author, **not yet reviewed by a lecturer** |
+| Privacy note (`docs/privacy.html`), `privacy` and `delete my data` in the bot | Built, tested |
+| MongoDB storage, with 12-month automatic removal | Built, tested against a real MongoDB 8.3 server locally |
+| Hosting settings (`render.yaml`) and setup check (`npm run check:whatsapp`) | Written. The check script was run locally; Render has not been tried |
+| Real WhatsApp number connected | **Not done**: needs your Meta app, number and a live host |
 | AI feedback (`bot/src/ai.js`) | Written from the API docs, tested with a fake server only, **off by default, never run live** |
-| Chapter guide, method and data-analysis explainers | Not built |
 | Pilot with real students | Not started |
 
 ## Publish the page on GitHub Pages
@@ -43,13 +47,29 @@ Do not delete `docs/` afterwards. GitHub warns that the site will fail to build 
 cd bot
 npm install
 cp .env.example .env     # then fill it in
-npm test                 # 20 tests, no network needed
+npm test                 # 30 tests, no network needed (1 is skipped without a MongoDB server)
 npm start
+```
+
+The bot reads `bot/.env` on start. With `MONGODB_URI` set it stores data in MongoDB; without it, in `bot/data/store.json`.
+
+To run the MongoDB test against a real server as well:
+
+```bash
+MONGO_TEST_URI=mongodb://127.0.0.1:27017 npm test
 ```
 
 The server refuses to start if `VERIFY_TOKEN`, `APP_SECRET`, `ACCESS_TOKEN` or `PHONE_NUMBER_ID` is empty. (`ALLOW_UNSIGNED=true` skips the signature check. It is for local testing only.)
 
 ## Connect it to WhatsApp (Meta Cloud API)
+
+Short version: get a MongoDB database, deploy with `render.yaml`, put your Meta values in, run `npm run check:whatsapp -- https://YOUR-HOST`, then point Meta's webhook at it.
+
+1. **Database.** Create a free MongoDB Atlas cluster, add a database user, allow network access from your host, and copy the connection string. It goes in `MONGODB_URI`. Without it, the bot's JSON file is wiped each time the host restarts.
+2. **Host.** In Render choose **New > Blueprint** and pick this repository. Render reads `render.yaml`, makes up a `VERIFY_TOKEN`, and asks for the other values. Copy the `VERIFY_TOKEN` it generated; Meta needs it in step 4 below. A free Render service sleeps after a while without traffic and takes about a minute to wake, so the first reply after a quiet spell can be slow.
+3. **Check.** On your computer, fill `bot/.env` with the same values and run `npm run check:whatsapp -- https://YOUR-SERVICE.onrender.com`. It checks your token and phone number ID with Meta and runs the webhook handshake against your server. It sends no WhatsApp message.
+
+The detailed Meta steps:
 
 What the tests prove: the bot answers correctly to payloads shaped like the ones in Meta's documentation. What they cannot prove: that your Meta app is set up right. Do these steps and then send one real message.
 
@@ -72,6 +92,7 @@ In `.env` set `AI_FEEDBACK=on`, add `ANTHROPIC_API_KEY`, and optionally `AI_MODE
 
 ## Before real students use it
 
-- Write a privacy note. The bot stores each student's place in the conversation, supervisor notes and the paragraph they pasted, in `bot/data/store.json`.
-- Move storage from the JSON file to a database (MongoDB fits your stack).
-- Add a way for a student to delete their data.
+- Done: privacy note at `docs/privacy.html`; students can type `privacy` and `delete my data`; MongoDB storage with automatic removal after 12 months.
+- In Meta's app settings, put the privacy note's address (`https://mab-rook.github.io/ProjectPilot/privacy.html`) in the Privacy Policy URL field.
+- Ask a lecturer to read the guides in `docs/js/guides.js` before students rely on them.
+- If you switch on AI feedback, check that the privacy note still matches what is sent.

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy note · ProjectPilot</title>
+  <meta name="description" content="What the ProjectPilot WhatsApp bot keeps about students, why, for how long, and how to delete it.">
+  <meta name="theme-color" content="#24408e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324408e'/%3E%3Cpath d='M9 22l7-13 7 13-7-3z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22l7-13 7 13-7-3z" fill="currentColor"/></svg></span>
+        ProjectPilot
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-nav">
+        <ul class="navbar-nav mx-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#demo">Try the demo</a></li>
+          <li class="nav-item"><a class="nav-link" href="guides.html">Guides</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-nav" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the survey</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Privacy note</p>
+      <h1>What ProjectPilot keeps about you, and how to delete it</h1>
+      <p class="lead-text">Plain answers about the WhatsApp bot. Last updated 20 December 2026.</p>
+    </div>
+  </section>
+
+  <section class="section pt-4">
+    <div class="container">
+      <div class="row g-5">
+        <aside class="col-lg-3 d-none d-lg-block">
+          <nav class="toc" aria-label="On this page">
+            <p class="toc-title">On this page</p>
+            <a href="#status">Status</a>
+            <a href="#who">Who runs it</a>
+            <a href="#keep">What is kept</a>
+            <a href="#not-kept">What is not kept</a>
+            <a href="#why">Why</a>
+            <a href="#share">Who else sees it</a>
+            <a href="#how-long">How long</a>
+            <a href="#delete">Delete your data</a>
+            <a href="#rights">Your rights</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </aside>
+
+        <article class="col-lg-8 prose">
+          <div class="callout" id="status">
+            <strong>Status.</strong> ProjectPilot is an idea in development. The bot is not yet connected to a real WhatsApp number, so today it holds no student data. This note describes exactly what the bot code does, so it is ready before the first real student writes to it. The demo on the website keeps nothing: it runs in your browser.
+          </div>
+
+          <h2 id="who">Who runs it</h2>
+          <p>ProjectPilot is an individual project by Mubarak Alaka, an entry in the Ideathon 2026 of The AI Academy Nigeria. It is not a product of Meta, WhatsApp, RAIN or any of the Ideathon's partners.</p>
+
+          <h2 id="keep">What the bot keeps</h2>
+          <ul>
+            <li><strong>Your WhatsApp number.</strong> It is how the bot knows which notes are yours.</li>
+            <li><strong>Where you are in the conversation</strong>, for example "in the guides" or "answering question 2".</li>
+            <li><strong>Your supervisor notes</strong>, until you clear them or delete your data.</li>
+            <li><strong>During a mock defence, the paragraph you pasted and the questions made from it.</strong> They are removed when the questions end or you type <code>menu</code>.</li>
+            <li><strong>The IDs of recent messages</strong>, without their text, so that a message WhatsApp delivers twice is answered once. These IDs are removed after 7 days.</li>
+            <li><strong>The date of your last message</strong>, so old data can be removed on time.</li>
+          </ul>
+
+          <h2 id="not-kept">What the bot does not keep</h2>
+          <ul>
+            <li>Your answers to mock-defence questions.</li>
+            <li>The topics you send for checking.</li>
+            <li>Your WhatsApp profile name or photo.</li>
+          </ul>
+          <p>Each of these is read, used to write the reply, and not saved.</p>
+
+          <h2 id="why">Why it keeps it</h2>
+          <p>Only to give you the service you asked for: to keep your notes between chats and to continue a conversation where you left it. Your data is not sold, not used for advertising, and not used to train AI models by ProjectPilot.</p>
+
+          <h2 id="share">Who else sees it</h2>
+          <ul>
+            <li><strong>WhatsApp and Meta.</strong> Every message passes through WhatsApp, under WhatsApp's own terms and privacy policy.</li>
+            <li><strong>The database host.</strong> Data is stored in a MongoDB database run by a hosting company on ProjectPilot's behalf.</li>
+            <li><strong>AI feedback, only if switched on.</strong> The bot has an optional feature that comments on your mock-defence answers. When it is on, the question, your answer and your paragraph are sent to Anthropic's API to write that comment. It is off now. If it is ever switched on, typing <code>privacy</code> in the bot will say so.</li>
+          </ul>
+
+          <h2 id="how-long">How long it is kept</h2>
+          <p>Until you delete it, or 12 months after your last message, whichever comes first. After 12 months without a message, your data is removed automatically.</p>
+
+          <h2 id="delete">See or delete your data</h2>
+          <ol>
+            <li>Type <code>privacy</code> in the chat to see what the bot keeps.</li>
+            <li>Type <code>delete my data</code>. The bot asks you to confirm.</li>
+            <li>Type <code>yes</code>. Your number, notes and progress are removed straight away. This cannot be undone.</li>
+          </ol>
+          <p>If you write to the bot again afterwards, it starts fresh, as if you were new.</p>
+
+          <h2 id="rights">Your rights</h2>
+          <p>Under Nigeria's Data Protection Act 2023 you can ask to see the data held about you, to correct it, and to have it deleted. The <code>privacy</code> and <code>delete my data</code> commands cover most of this. For anything else, use the contact below.</p>
+
+          <h2 id="contact">Contact</h2>
+          <p>Open an issue on the project's <a href="https://github.com/mab-rook/ProjectPilot/issues" target="_blank" rel="noopener">GitHub page</a>. Do not put your phone number or anything private in a public issue; say that you want to be contacted privately.</p>
+          <p class="text-body-secondary small">This note will change before real students use the bot if anything above changes. The date at the top will show when.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom mt-0 pt-0 border-0 d-flex flex-wrap justify-content-between gap-3">
+      <p class="mb-0">ProjectPilot · an individual entry, RAIN Ideathon 2026</p>
+      <p class="mb-0"><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+</body>
+</html>

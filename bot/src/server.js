@@ -1,7 +1,8 @@
 'use strict';
 const express = require('express');
-const { load } = require('./config');
-const { Store } = require('./store');
+const path = require('node:path');
+const { load, loadEnvFile } = require('./config');
+const { createStore } = require('./store');
 const { verifySignature, makeSender, parseIncoming } = require('./whatsapp');
 const { makeAiFeedback } = require('./ai');
 const { handle } = require('./flow');
@@ -40,19 +41,20 @@ function createApp({ cfg, store, send, ai, log = console.log }) {
   });
 
   async function processOne(m) {
-    if (store.alreadySeen(m.id)) return;
-    store.markSeen(m.id);
-    const session = store.getSession(m.from);
-    const { session: next, replies } = await handle(session, m, { ai, log });
-    store.setSession(m.from, next);
-    for (const r of replies) await send(m.from, r, m.phoneNumberId);
+    if (!(await store.claimMessage(m.id))) return;
+    const session = await store.getSession(m.from);
+    const result = await handle(session, m, { ai, log, privacyUrl: cfg.privacyUrl });
+    if (result.deleteData) await store.deleteSession(m.from);
+    else await store.setSession(m.from, result.session);
+    for (const r of result.replies) await send(m.from, r, m.phoneNumberId);
   }
 
   app.idle = () => chain; // lets tests wait for processing to finish
   return app;
 }
 
-if (require.main === module) {
+async function main() {
+  loadEnvFile(path.join(__dirname, '..', '.env'));
   const cfg = load();
   const problems = [];
   if (!cfg.verifyToken) problems.push('VERIFY_TOKEN is empty');
@@ -63,9 +65,15 @@ if (require.main === module) {
     console.error('Cannot start:\n- ' + problems.join('\n- '));
     process.exit(1);
   }
-  const store = new Store(cfg.dataFile);
+  const store = await createStore(cfg);
+  console.log('Storage: ' + (cfg.mongoUri ? 'MongoDB (' + cfg.mongoDb + ')' : 'JSON file ' + cfg.dataFile));
+  if (!cfg.mongoUri) console.log('Note: the JSON file is lost when a host such as Render restarts. Set MONGODB_URI for real use.');
   const app = createApp({ cfg, store, send: makeSender(cfg), ai: makeAiFeedback(cfg) });
   app.listen(cfg.port, () => console.log('ProjectPilot bot listening on ' + cfg.port));
+}
+
+if (require.main === module) {
+  main().catch((e) => { console.error('Cannot start: ' + e.message); process.exit(1); });
 }
 
 module.exports = { createApp };

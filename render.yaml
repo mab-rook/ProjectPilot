@@ -1,0 +1,30 @@
+# Render Blueprint for the ProjectPilot WhatsApp bot.
+# In Render: New > Blueprint, pick this repository. Render asks for each value marked sync: false.
+# Commands run from the repository root because the bot also reads docs/js/panel.js and docs/js/guides.js.
+services:
+  - type: web
+    name: projectpilot-bot
+    runtime: node
+    plan: free
+    buildCommand: cd bot && npm ci --omit=dev
+    startCommand: cd bot && npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: VERIFY_TOKEN
+        generateValue: true
+      - key: APP_SECRET
+        sync: false
+      - key: ACCESS_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: GRAPH_API_VERSION
+        value: v26.0
+      - key: AI_FEEDBACK
+        value: "off"
+      - key: ALLOW_UNSIGNED
+        value: "false"

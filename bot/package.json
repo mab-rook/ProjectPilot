@@ -1,13 +1,19 @@
 {
   "name": "projectpilot-bot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "WhatsApp bot for ProjectPilot, an AI-assisted coach for final-year students. Entry for RAIN Ideathon 2026.",
   "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
-    "test": "node --test test/bot.test.js"
+    "test": "node --test",
+    "check:whatsapp": "node tools/check-whatsapp.js"
   },
-  "engines": { "node": ">=20" },
-  "dependencies": { "express": "^4.21.0" },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "mongodb": "^7.10.1"
+  },
   "license": "MIT"
 }

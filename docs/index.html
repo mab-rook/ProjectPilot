@@ -37,6 +37,7 @@
           <li class="nav-item"><a class="nav-link" href="#how">How it works</a></li>
           <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
           <li class="nav-item"><a class="nav-link" href="#demo">Try the demo</a></li>
+          <li class="nav-item"><a class="nav-link" href="guides.html">Guides</a></li>
           <li class="nav-item"><a class="nav-link" href="#research">Research</a></li>
           <li class="nav-item"><a class="nav-link" href="#roadmap">Roadmap</a></li>
           <li class="nav-item"><a class="nav-link" href="#faq">FAQ</a></li>
@@ -96,7 +97,9 @@
                   <div class="msg user">hi<i class="meta">9:38<b class="ticks"></b></i></div>
                   <div class="msg bot">ProjectPilot here. I help you prepare your final-year project. I do not write it for you.
 
-What do you need?<i class="meta">9:38</i></div>
+What do you need?
+
+Also: type <b>guide</b> for chapter, method and data-analysis guides, or <b>privacy</b> to see or delete what I keep about you.<i class="meta">9:38</i></div>
                   <div class="wa-btns"><span>Check my topic</span><span>Mock defence</span><span>Supervisor notes</span></div>
                   <div class="msg user">Mock defence<i class="meta">9:39<b class="ticks"></b></i></div>
                   <div class="msg user">We collected data with a questionnaire from a sample of 120 final-year students…<i class="meta">9:40<b class="ticks"></b></i></div>
@@ -127,7 +130,7 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
     <div class="container">
       <div class="row text-center g-4">
         <div class="col-6 col-md-3"><div class="stat-num">3</div><div class="stat-label">Tools in one chat</div></div>
-        <div class="col-6 col-md-3"><div class="stat-num">20</div><div class="stat-label">Automated bot tests</div></div>
+        <div class="col-6 col-md-3"><div class="stat-num">30</div><div class="stat-label">Automated bot tests</div></div>
         <div class="col-6 col-md-3"><div class="stat-num">5 of 9</div><div class="stat-label">Surveyed students would definitely use it</div></div>
         <div class="col-6 col-md-3"><div class="stat-num">0</div><div class="stat-label">Chapters it will write for you</div></div>
       </div>
@@ -221,9 +224,9 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
           <article class="card feature h-100">
             <div class="card-body">
               <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg></span>
-              <h3>Chapter guide</h3>
-              <p>A chapter-by-chapter guide with plain explainers on research methods and data analysis.</p>
-              <span class="tag no">Planned</span>
+              <h3>Chapter, method and analysis guides</h3>
+              <p>What each chapter needs, and plain explainers on sampling, validity, statistical tests and model evaluation, each with what a panel may ask. <a href="guides.html">Read the guides</a></p>
+              <span class="tag ok">Built and tested</span>
             </div>
           </article>
         </div>
@@ -231,8 +234,8 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
           <article class="card feature h-100">
             <div class="card-body">
               <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>
-              <h3>Secure by design</h3>
-              <p>Every incoming message is checked against Meta's signature, and repeated deliveries are ignored.</p>
+              <h3>Secure and private</h3>
+              <p>Every message is checked against Meta's signature. Type <code>privacy</code> to see what is kept, or <code>delete my data</code> to erase it. <a href="privacy.html">Privacy note</a></p>
               <span class="tag ok">Built and tested</span>
             </div>
           </article>
@@ -366,9 +369,11 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
             <tr><td>This page and the demo</td><td><span class="tag ok">Built</span></td><td>Open it and use it. It runs in your browser.</td></tr>
             <tr><td>Panel-question rules</td><td><span class="tag ok">Built, tested</span></td><td>One rule file shared by this page and the bot. Covered by automated tests.</td></tr>
             <tr><td>WhatsApp bot: menu, topic check, mock defence, supervisor notes</td><td><span class="tag ok">Built, tested</span></td><td>Checked with simulated WhatsApp messages in the shapes Meta documents, including the signature check and repeated deliveries.</td></tr>
-            <tr><td>Connection to a real WhatsApp number</td><td><span class="tag no">Not done</span></td><td>The bot has not yet answered a real student on WhatsApp. It needs a Meta app, a phone number and a hosting address.</td></tr>
+            <tr><td>Privacy note, and "delete my data" in the bot</td><td><span class="tag ok">Built, tested</span></td><td>The <a href="privacy.html">privacy note</a> says what is kept and for how long. A student can delete everything from the chat.</td></tr>
+            <tr><td>MongoDB storage</td><td><span class="tag ok">Built, tested</span></td><td>Tested against a real MongoDB server on the author's computer. Data not used for 12 months is removed automatically.</td></tr>
+            <tr><td>Connection to a real WhatsApp number</td><td><span class="tag no">Not done</span></td><td>The bot has not yet answered a real student on WhatsApp. Hosting settings and a setup check are ready; it still needs a Meta app, a phone number and a live host.</td></tr>
             <tr><td>AI feedback on answers</td><td><span class="tag warn">Not run live</span></td><td>Written from the API documentation and tested against a fake server only. Off by default. The demo does not use it.</td></tr>
-            <tr><td>Chapter guide, method and data-analysis explainers</td><td><span class="tag no">Not built</span></td><td>Planned. Nothing to try yet.</td></tr>
+            <tr><td>Chapter guide, method and data-analysis explainers</td><td><span class="tag ok">Built, tested</span></td><td>17 guides, on <a href="guides.html">the website</a> and in the bot (type <code>guide</code>). Written by the author; not yet reviewed by a lecturer.</td></tr>
             <tr><td>Pilot with real students</td><td><span class="tag no">Not started</span></td><td>The only contact with students so far is a short survey.</td></tr>
           </tbody>
         </table>
@@ -453,7 +458,7 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
             </div>
             <div class="accordion-item">
               <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">Where does my text go?</button></h3>
-              <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">On this page, nowhere. The demo runs in your browser. In the WhatsApp bot, the code saves each student's place in the conversation, their supervisor notes and the paragraph they pasted, in a file on the server. There is no privacy policy written yet, and there should be one before real students use it.</div></div>
+              <div id="f3" class="accordion-collapse collapse" data-bs-parent="#faq-list"><div class="accordion-body">On this page, nowhere. The demo runs in your browser. In the WhatsApp bot, the code keeps your number, your place in the conversation and your supervisor notes, plus the paragraph you pasted until the mock defence ends. It does not keep your answers. Type <code>delete my data</code> to erase everything. The full <a href="privacy.html">privacy note</a> has the details.</div></div>
             </div>
             <div class="accordion-item">
               <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#f4" aria-expanded="false" aria-controls="f4">Is it on WhatsApp now?</button></h3>
@@ -506,6 +511,7 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
           <li><a href="#features">Features</a></li>
           <li><a href="#demo">Live demo</a></li>
           <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="guides.html">Guides</a></li>
         </ul>
       </div>
       <div class="col-6 col-lg-2">
@@ -515,6 +521,7 @@ You wrote "sample of 120". How did you decide on that number, and what would cha
           <li><a href="#model">Business model</a></li>
           <li><a href="https://github.com/mab-rook/ProjectPilot" target="_blank" rel="noopener">Source code</a></li>
           <li><a href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Survey</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
         </ul>
       </div>
       <div class="col-lg-4">

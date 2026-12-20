@@ -20,10 +20,17 @@ flowchart TD
   R --> S[Rule check of the answer, plus optional AI feedback]
   S --> R
   G -- Supervisor notes --> N[add / done / list / clear]
-  M --> Z[Save session, send reply through the Graph API]
+  G -- typed guide --> GU[3 guide buttons, then a numbered list, then one guide]
+  G -- typed privacy --> PR[What is kept + link to the privacy note]
+  G -- typed delete my data --> DC{Student types yes?}
+  DC -- yes --> DEL[Erase the student's record, confirm]
+  DC -- anything else --> M
+  M --> Z[Save session in MongoDB, send reply through the Graph API]
   T --> Z
   S --> Z
   N --> Z
+  GU --> Z
+  PR --> Z
 ```
 
 ## Rules the bot follows
@@ -31,4 +38,5 @@ flowchart TD
 - It only replies. It never starts a conversation. Meta's docs say free-form messages can be sent while the 24-hour customer-service window is open, and only approved templates outside it.
 - Reply buttons: at most 3, titles up to 20 characters (Meta's limit).
 - Meta retries a POST that is not acknowledged, so repeated deliveries are ignored by message id.
-- Panel questions come from fixed rules in `docs/js/panel.js`. The optional AI step only comments on an answer. It never writes one for the student.
+- A student's record is removed on "delete my data" + "yes", or 12 months after their last message (a MongoDB TTL index).
+- Panel questions come from fixed rules in `docs/js/panel.js`. Guides come from `docs/js/guides.js`. The website uses the same two files. The optional AI step only comments on an answer. It never writes one for the student.

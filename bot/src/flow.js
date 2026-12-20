@@ -1,24 +1,58 @@
 'use strict';
 // The panel-question rules live in docs/js/panel.js so the website demo and the bot share one source.
 const panel = require('../../docs/js/panel.js');
+// The guides live in docs/js/guides.js for the same reason: the website shows the same text.
+const guides = require('../../docs/js/guides.js');
 
 const BTN = {
   topic: { id: 'topic', title: 'Check my topic' },
   defence: { id: 'defence', title: 'Mock defence' },
   notes: { id: 'notes', title: 'Supervisor notes' }
 };
+const GUIDE_BTNS = guides.SECTIONS.map((g) => ({ id: 'guide_' + g.id, title: g.button }));
 
 const text = (body) => ({ type: 'text', body });
 const buttons = (body, list) => ({ type: 'buttons', body, buttons: list });
 
 function menu() {
   return buttons(
-    'ProjectPilot here. I help you prepare your final-year project. I do not write it for you.\n\nWhat do you need?',
+    'ProjectPilot here. I help you prepare your final-year project. I do not write it for you.\n\nWhat do you need?\n\n' +
+      'Also: type *guide* for chapter, method and data-analysis guides, or *privacy* to see or delete what I keep about you.',
     [BTN.topic, BTN.defence, BTN.notes]
   );
 }
 
 const MENU_WORDS = /^(menu|hi|hello|hey|start|help|restart)$/i;
+const GUIDE_WORDS = /^(guide|guides|learn)$/i;
+const PRIVACY_WORDS = /^(privacy|my data)$/i;
+const DELETE_WORDS = /^(delete|delete my data|delete data)$/i;
+
+function guideMenu() {
+  return buttons('Guides. Each one explains an idea, what a panel may ask, and common mistakes. Pick one:', GUIDE_BTNS);
+}
+
+function sectionList(sec) {
+  const lines = ['*' + sec.title + '*', sec.intro, ''];
+  sec.items.forEach((it, i) => lines.push(`${i + 1}. ${it.title}`));
+  lines.push('', 'Send a number to read it. Type *guide* for the other guides, or *menu*.');
+  return text(lines.join('\n'));
+}
+
+function privacyText(deps) {
+  const lines = [
+    'What I keep about you:',
+    '- your WhatsApp number',
+    '- where you are in the menu',
+    '- your supervisor notes',
+    '- during a mock defence, the paragraph you pasted, until the questions end',
+    '',
+    'I do not keep your answers or the topics you check. Everything is deleted 12 months after your last message.'
+  ];
+  if (deps.ai) lines.push('', 'AI feedback is on: the question, your answer and your paragraph are sent to Anthropic\'s API to write feedback.');
+  if (deps.privacyUrl) lines.push('', 'Full privacy note: ' + deps.privacyUrl);
+  lines.push('', 'To delete everything now, type *delete my data*.');
+  return text(lines.join('\n'));
+}
 
 function fresh(session) {
   return { ...session, state: 'menu', data: {} };
@@ -41,8 +75,8 @@ const NOTES_HELP =
  * Handle one incoming message.
  * input:   { kind: 'text', text } | { kind: 'button', buttonId } | { kind: 'other' }
  * session: { state, data, notes }
- * deps:    { ai?: async ({question, answer, paragraph}) => string|null, log? }
- * returns: { session, replies }
+ * deps:    { ai?: async ({question, answer, paragraph}) => string|null, log?, privacyUrl? }
+ * returns: { session, replies, deleteData? }  deleteData: true means the caller must erase this student's stored data
  */
 async function handle(session, input, deps = {}) {
   let s = { state: 'menu', data: {}, notes: [], ...session };
@@ -66,14 +100,48 @@ async function handle(session, input, deps = {}) {
       s = { ...s, state: 'notes', data: {} };
       return { session: s, replies: [text('Your supervisor notes:\n' + formatNotes(s.notes) + '\n\n' + NOTES_HELP)] };
     }
+    const sec = String(input.buttonId || '').startsWith('guide_') && guides.section(input.buttonId.slice(6));
+    if (sec) {
+      s = { ...s, state: 'guide_section', data: { section: sec.id } };
+      return { session: s, replies: [sectionList(sec)] };
+    }
     return { session: fresh(s), replies: [menu()] };
   }
 
   const msg = (input.text || '').trim();
   if (!msg) return { session: s, replies: [menu()] };
   if (MENU_WORDS.test(msg)) return { session: fresh(s), replies: [menu()] };
+  if (GUIDE_WORDS.test(msg)) return { session: { ...s, state: 'guide_menu', data: {} }, replies: [guideMenu()] };
+  if (PRIVACY_WORDS.test(msg)) return { session: fresh(s), replies: [privacyText(deps)] };
+  if (DELETE_WORDS.test(msg)) {
+    s = { ...s, state: 'delete_confirm', data: {} };
+    return { session: s, replies: [text('This deletes your supervisor notes and everything else I keep about you. It cannot be undone.\n\nType *yes* to delete, or *menu* to keep it.')] };
+  }
 
   switch (s.state) {
+    case 'delete_confirm': {
+      if (/^yes$/i.test(msg)) {
+        return {
+          session: { state: 'menu', data: {}, notes: [] },
+          deleteData: true,
+          replies: [text('Done. I have deleted everything I kept about you. If you message me again, I will start fresh.')]
+        };
+      }
+      s = fresh(s);
+      return { session: s, replies: [text('Nothing was deleted.'), menu()] };
+    }
+
+    case 'guide_menu':
+      return { session: s, replies: [guideMenu()] };
+
+    case 'guide_section': {
+      const sec = guides.section(s.data.section);
+      const n = /^\d+$/.test(msg) ? Number(msg) : 0;
+      if (!sec) return { session: fresh(s), replies: [menu()] };
+      if (n < 1 || n > sec.items.length) return { session: s, replies: [text(`Send a number from 1 to ${sec.items.length}, *guide* for the other guides, or *menu*.`)] };
+      return { session: s, replies: [text(guides.toWhatsApp(sec.items[n - 1]) + `\n\nSend another number from 1 to ${sec.items.length}, *guide*, or *menu*.`)] };
+    }
+
     case 'topic_wait': {
       const r = panel.checkTopic(msg);
       const lines = [];

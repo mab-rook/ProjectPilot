@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guides · ProjectPilot</title>
+  <meta name="description" content="Plain explainers for final-year students: what each project chapter needs, how to defend your research methods and data analysis, and what a panel may ask.">
+  <meta name="theme-color" content="#24408e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324408e'/%3E%3Cpath d='M9 22l7-13 7 13-7-3z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<a class="visually-hidden-focusable skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <nav class="navbar navbar-expand-lg" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 22l7-13 7 13-7-3z" fill="currentColor"/></svg></span>
+        ProjectPilot
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#site-nav" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="site-nav">
+        <ul class="navbar-nav mx-lg-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html#how">How it works</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#demo">Try the demo</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="guides.html">Guides</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-nav" href="https://forms.gle/KKhY5Cuu1bHYFjod7" target="_blank" rel="noopener">Take the survey</a>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="kicker">Guides</p>
+      <h1>Know your project well enough to defend it</h1>
+      <p class="lead-text">What each chapter needs, and plain explainers on research methods and data analysis. Each one ends with what a panel may ask and the mistakes to avoid. The same guides are in the WhatsApp bot: type <code>guide</code>.</p>
+      <div class="guide-tabs" id="guide-tabs" role="tablist" aria-label="Guide sections"></div>
+    </div>
+  </section>
+
+  <section class="section pt-4">
+    <div class="container">
+      <div id="guide-root"></div>
+      <noscript><p>This page needs JavaScript to show the guides.</p></noscript>
+      <p class="text-body-secondary small mt-5 mb-0">These guides explain ideas; they do not give text to copy. Your department's format and your supervisor's advice come first.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom mt-0 pt-0 border-0 d-flex flex-wrap justify-content-between gap-3">
+      <p class="mb-0">ProjectPilot · an individual entry, RAIN Ideathon 2026</p>
+      <p class="mb-0"><a href="index.html">Home</a> · <a href="guides.html">Guides</a> · <a href="privacy.html">Privacy</a></p>
+    </div>
+  </div>
+</footer>
+
+<script src="vendor/bootstrap.bundle.min.js"></script>
+<script src="js/guides.js"></script>
+<script>
+(function () {
+  'use strict';
+  var G = window.ProjectGuides, root = document.getElementById('guide-root'), tabs = document.getElementById('guide-tabs');
+  if (!G) return;
+  function el(tag, cls, txt) { var n = document.createElement(tag); if (cls) n.className = cls; if (txt != null) n.textContent = txt; return n; }
+  function list(cls, items) { var ul = el('ul', cls); items.forEach(function (t) { ul.appendChild(el('li', null, t)); }); return ul; }
+
+  G.SECTIONS.forEach(function (sec) {
+    var a = el('a', 'guide-tab', sec.title); a.href = '#' + sec.id; tabs.appendChild(a);
+
+    var block = el('section', 'guide-section'); block.id = sec.id; block.setAttribute('aria-labelledby', 'h-' + sec.id);
+    var head = el('div', 'guide-head');
+    var h = el('h2', null, sec.title); h.id = 'h-' + sec.id;
+    head.appendChild(h); head.appendChild(el('p', null, sec.intro));
+    block.appendChild(head);
+
+    var acc = el('div', 'accordion'); acc.id = 'acc-' + sec.id;
+    sec.items.forEach(function (it, i) {
+      var id = 'g-' + it.id;
+      var item = el('div', 'accordion-item');
+      var hh = el('h3', 'accordion-header');
+      var b = el('button', 'accordion-button collapsed');
+      b.type = 'button'; b.setAttribute('data-bs-toggle', 'collapse'); b.setAttribute('data-bs-target', '#' + id);
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
+      b.appendChild(el('span', 'guide-n', String(i + 1))); b.appendChild(document.createTextNode(it.title));
+      hh.appendChild(b); item.appendChild(hh);
+      var body = el('div', 'accordion-collapse collapse'); body.id = id;
+      var inner = el('div', 'accordion-body guide-body');
+      inner.appendChild(el('p', 'guide-what', it.what));
+      var cols = el('div', 'row g-4');
+      var c1 = el('div', 'col-md-6'), c2 = el('div', 'col-md-6');
+      c1.appendChild(el('h4', null, 'What a panel may ask')); c1.appendChild(list('icon-list ask', it.asks));
+      c2.appendChild(el('h4', null, 'Common mistakes')); c2.appendChild(list('icon-list no', it.mistakes));
+      cols.appendChild(c1); cols.appendChild(c2); inner.appendChild(cols);
+      body.appendChild(inner); item.appendChild(body); acc.appendChild(item);
+    });
+    block.appendChild(acc);
+    root.appendChild(block);
+  });
+
+  // Open an entry linked directly, e.g. guides.html#g-sampling
+  var target = location.hash && document.querySelector(location.hash + '.accordion-collapse');
+  if (target) { bootstrap.Collapse.getOrCreateInstance(target).show(); target.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>
