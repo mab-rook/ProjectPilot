@@ -1,0 +1,13 @@
+{
+  "name": "projectpilot",
+  "private": true,
+  "description": "Root entry for hosts that build from the repository root (Koyeb, Railway, Heroku-style buildpacks). The bot lives in bot/ and reads docs/js/ too, so the whole repository is deployed.",
+  "scripts": {
+    "build": "cd bot && npm ci --omit=dev",
+    "start": "cd bot && npm start",
+    "test": "cd bot && npm test"
+  },
+  "engines": {
+    "node": "22.x"
+  }
+}
