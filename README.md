@@ -25,7 +25,7 @@ Entry for the RAIN / The AI Academy Nigeria Ideathon 2026, by Mubarak Alaka (ind
 | Privacy note (`docs/privacy.html`), `privacy` and `delete my data` in the bot | Built, tested |
 | MongoDB storage, with 12-month automatic removal | Built, tested against a real MongoDB 8.3 server locally |
 | Hosting settings (`render.yaml`) and setup check (`npm run check:whatsapp`) | Written. The check script was run locally; Render has not been tried |
-| Running on WhatsApp | **Test number only.** On 20 Dec 2026 it answered real messages through Meta's test number, run locally behind ngrok. Not yet: a permanent number, hosting, app review |
+| Running on WhatsApp | **Test number only.** Since 20 Dec 2026 it answers real messages through Meta's test number, hosted on Railway with MongoDB Atlas and a permanent system-user token. Not yet: a business number any student can message, business verification |
 | AI feedback (`bot/src/ai.js`) | Written from the API docs, tested with a fake server only, **off by default, never run live** |
 | Pilot with real students | Not started |
 
@@ -60,6 +60,15 @@ MONGO_TEST_URI=mongodb://127.0.0.1:27017 npm test
 ```
 
 The server refuses to start if `VERIFY_TOKEN`, `APP_SECRET`, `ACCESS_TOKEN` or `PHONE_NUMBER_ID` is empty. (`ALLOW_UNSIGNED=true` skips the signature check. It is for local testing only.)
+
+## Hosting on Railway (what runs today)
+
+Railway builds from the repository root using the root `package.json` (`npm run build`, then `npm start`, both run inside `bot/`). Set the variables from `bot/.env.example` in the service's **Variables** tab; Railway supplies `PORT` itself. Set the healthcheck path to `/health` and use **Settings → Networking → Generate Domain** for the public address. The Meta Callback URL is that address plus `/webhook`.
+
+Two Meta problems that cost time, in case they come back:
+
+- **No messages arrive at all.** Check that the app is subscribed to the WhatsApp account: `GET /{WABA_ID}/subscribed_apps` should list your app. If not, `POST /{WABA_ID}/subscribed_apps` with your token.
+- **Sends fail with `(#131005) Access denied`.** Check `GET /{WABA_ID}?fields=health_status`. A failed payment method or an incomplete business profile blocks all sending. After those were fixed, a temporary token still failed, and a system-user token worked.
 
 ## Connect it to WhatsApp (Meta Cloud API)
 
