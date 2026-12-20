@@ -63,5 +63,5 @@ const note = (m) => console.log('  NOTE  ' + m);
   }
 
   console.log(failed ? `\n${failed} thing(s) to fix.\n` : '\nAll checks passed. Next: send "hi" to the business number from your own phone.\n');
-  process.exit(failed ? 1 : 0);
+  process.exitCode = failed ? 1 : 0; // not process.exit(): on Windows that can abort while fetch sockets are closing
 })();

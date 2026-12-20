@@ -25,7 +25,7 @@ Entry for the RAIN / The AI Academy Nigeria Ideathon 2026, by Mubarak Alaka (ind
 | Privacy note (`docs/privacy.html`), `privacy` and `delete my data` in the bot | Built, tested |
 | MongoDB storage, with 12-month automatic removal | Built, tested against a real MongoDB 8.3 server locally |
 | Hosting settings (`render.yaml`) and setup check (`npm run check:whatsapp`) | Written. The check script was run locally; Render has not been tried |
-| Real WhatsApp number connected | **Not done**: needs your Meta app, number and a live host |
+| Running on WhatsApp | **Test number only.** On 20 Dec 2026 it answered real messages through Meta's test number, run locally behind ngrok. Not yet: a permanent number, hosting, app review |
 | AI feedback (`bot/src/ai.js`) | Written from the API docs, tested with a fake server only, **off by default, never run live** |
 | Pilot with real students | Not started |
 
