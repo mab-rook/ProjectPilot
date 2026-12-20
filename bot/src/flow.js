@@ -1,0 +1,159 @@
+'use strict';
+// The panel-question rules live in docs/js/panel.js so the website demo and the bot share one source.
+const panel = require('../../docs/js/panel.js');
+
+const BTN = {
+  topic: { id: 'topic', title: 'Check my topic' },
+  defence: { id: 'defence', title: 'Mock defence' },
+  notes: { id: 'notes', title: 'Supervisor notes' }
+};
+
+const text = (body) => ({ type: 'text', body });
+const buttons = (body, list) => ({ type: 'buttons', body, buttons: list });
+
+function menu() {
+  return buttons(
+    'ProjectPilot here. I help you prepare your final-year project. I do not write it for you.\n\nWhat do you need?',
+    [BTN.topic, BTN.defence, BTN.notes]
+  );
+}
+
+const MENU_WORDS = /^(menu|hi|hello|hey|start|help|restart)$/i;
+
+function fresh(session) {
+  return { ...session, state: 'menu', data: {} };
+}
+
+function formatNotes(notes) {
+  if (!notes.length) return 'No notes yet.';
+  return notes.map((n, i) => `${i + 1}. [${n.done ? 'x' : ' '}] ${n.text}`).join('\n');
+}
+
+const NOTES_HELP =
+  'Send one of these:\n' +
+  'add <comment>   save a supervisor comment\n' +
+  'done <number>   tick one off\n' +
+  'list            show all\n' +
+  'clear           remove the ticked ones\n' +
+  'menu            go back';
+
+/**
+ * Handle one incoming message.
+ * input:   { kind: 'text', text } | { kind: 'button', buttonId } | { kind: 'other' }
+ * session: { state, data, notes }
+ * deps:    { ai?: async ({question, answer, paragraph}) => string|null, log? }
+ * returns: { session, replies }
+ */
+async function handle(session, input, deps = {}) {
+  let s = { state: 'menu', data: {}, notes: [], ...session };
+  s.notes = s.notes || [];
+
+  if (input.kind === 'other') {
+    return { session: s, replies: [text('I can only read text and button taps for now. Type menu to start.')] };
+  }
+
+  // Button taps from the menu
+  if (input.kind === 'button') {
+    if (input.buttonId === 'topic') {
+      s = { ...s, state: 'topic_wait', data: {} };
+      return { session: s, replies: [text('Send your topic in one sentence. Example: "Prediction of student dropout among 300-level students of one department".')] };
+    }
+    if (input.buttonId === 'defence') {
+      s = { ...s, state: 'defence_wait_text', data: {} };
+      return { session: s, replies: [text('Paste one paragraph from your project, a few sentences long. I will ask what a panel could ask about it, using your own words.')] };
+    }
+    if (input.buttonId === 'notes') {
+      s = { ...s, state: 'notes', data: {} };
+      return { session: s, replies: [text('Your supervisor notes:\n' + formatNotes(s.notes) + '\n\n' + NOTES_HELP)] };
+    }
+    return { session: fresh(s), replies: [menu()] };
+  }
+
+  const msg = (input.text || '').trim();
+  if (!msg) return { session: s, replies: [menu()] };
+  if (MENU_WORDS.test(msg)) return { session: fresh(s), replies: [menu()] };
+
+  switch (s.state) {
+    case 'topic_wait': {
+      const r = panel.checkTopic(msg);
+      const lines = [];
+      if (r.flags.length) {
+        lines.push('A few things to fix in that topic:');
+        r.flags.forEach((f, i) => lines.push(`${i + 1}. ${f}`));
+      } else {
+        lines.push('On the basics this topic reads clearly: it has an action, a group or place, and is not overloaded.');
+      }
+      lines.push('', 'Either way, answer these two before you commit:');
+      r.questions.forEach((q, i) => lines.push(`${i + 1}. ${q}`));
+      lines.push('', 'Send another topic to check, or type menu.');
+      return { session: s, replies: [text(lines.join('\n'))] };
+    }
+
+    case 'defence_wait_text': {
+      const r = panel.panelQuestions(msg, { max: 4 });
+      if (!r.ok) return { session: s, replies: [text(r.error)] };
+      s = { ...s, state: 'defence_q', data: { paragraph: msg, items: r.items, idx: 0, answered: 0 } };
+      return { session: s, replies: [text(`I found ${r.items.length} questions. Answer each one the way you would in the room.\n\n${askText(s.data)}`)] };
+    }
+
+    case 'defence_q': {
+      const d = s.data;
+      const item = d.items[d.idx];
+      const check = panel.checkAnswer(msg);
+      const replies = [];
+      let feedback = 'Quick check (rules, not AI):\n- ' + check.notes.join('\n- ');
+      if (deps.ai) {
+        try {
+          const ai = await deps.ai({ question: item.q, answer: msg, paragraph: d.paragraph });
+          if (ai) feedback = ai + '\n\nQuick check (rules):\n- ' + check.notes.join('\n- ');
+        } catch (e) {
+          if (deps.log) deps.log('ai feedback failed: ' + e.message);
+        }
+      }
+      replies.push(text(feedback));
+      const next = d.idx + 1;
+      if (next < d.items.length) {
+        s = { ...s, data: { ...d, idx: next, answered: d.answered + 1 } };
+        replies.push(text(askText(s.data)));
+      } else {
+        s = { ...s, state: 'menu', data: {} };
+        replies.push(text(`That was all ${d.items.length} questions. Run it again with a different paragraph, or type menu.`));
+        replies.push(menu());
+      }
+      return { session: s, replies };
+    }
+
+    case 'notes': {
+      const [cmdRaw, ...rest] = msg.split(/\s+/);
+      const cmd = cmdRaw.toLowerCase();
+      const arg = rest.join(' ').trim();
+      if (cmd === 'add' && arg) {
+        s = { ...s, notes: [...s.notes, { text: arg, done: false }] };
+        return { session: s, replies: [text('Saved.\n' + formatNotes(s.notes))] };
+      }
+      if (cmd === 'done' && /^\d+$/.test(arg)) {
+        const i = Number(arg) - 1;
+        if (i < 0 || i >= s.notes.length) return { session: s, replies: [text('There is no note ' + arg + '.\n' + formatNotes(s.notes))] };
+        const notes = s.notes.map((n, j) => (j === i ? { ...n, done: true } : n));
+        s = { ...s, notes };
+        return { session: s, replies: [text(formatNotes(notes))] };
+      }
+      if (cmd === 'list') return { session: s, replies: [text(formatNotes(s.notes))] };
+      if (cmd === 'clear') {
+        s = { ...s, notes: s.notes.filter((n) => !n.done) };
+        return { session: s, replies: [text('Cleared the ticked ones.\n' + formatNotes(s.notes))] };
+      }
+      return { session: s, replies: [text(NOTES_HELP)] };
+    }
+
+    default:
+      return { session: s, replies: [menu()] };
+  }
+}
+
+function askText(d) {
+  const item = d.items[d.idx];
+  return `Question ${d.idx + 1} of ${d.items.length}\n${item.q}\n\n(Why this question: ${item.because})`;
+}
+
+module.exports = { handle, menu, BTN };
