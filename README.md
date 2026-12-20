@@ -47,7 +47,7 @@ Do not delete `docs/` afterwards. GitHub warns that the site will fail to build 
 cd bot
 npm install
 cp .env.example .env     # then fill it in
-npm test                 # 30 tests, no network needed (1 is skipped without a MongoDB server)
+npm test                 # 32 tests, no network needed (1 is skipped without a MongoDB server)
 npm start
 ```
 

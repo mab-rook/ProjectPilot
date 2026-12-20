@@ -27,6 +27,22 @@ const GUIDE_WORDS = /^(guide|guides|learn)$/i;
 const PRIVACY_WORDS = /^(privacy|my data)$/i;
 const DELETE_WORDS = /^(delete|delete my data|delete data)$/i;
 
+// Students often type a button's name instead of tapping it ("Mock defense", "data analysis").
+// A typed name works the same as the tap. Whole message only, so a pasted paragraph never matches.
+const TYPED_BUTTONS = [
+  [/^mock\s*defen[cs]e$/i, 'defence'],
+  [/^check\s*(my\s*)?topic$/i, 'topic'],
+  [/^(supervisor\s*)?notes$/i, 'notes'],
+  [/^chapters?\s*guides?$/i, 'guide_chapters'],
+  [/^research\s*methods?$/i, 'guide_methods'],
+  [/^data\s*analysis$/i, 'guide_analysis']
+];
+function typedButton(msg) {
+  const clean = msg.replace(/[.!?]+$/, '').trim();
+  const hit = TYPED_BUTTONS.find(([re]) => re.test(clean));
+  return hit ? hit[1] : null;
+}
+
 function guideMenu() {
   return buttons('Guides. Each one explains an idea, what a panel may ask, and common mistakes. Pick one:', GUIDE_BTNS);
 }
@@ -117,6 +133,9 @@ async function handle(session, input, deps = {}) {
     s = { ...s, state: 'delete_confirm', data: {} };
     return { session: s, replies: [text('This deletes your supervisor notes and everything else I keep about you. It cannot be undone.\n\nType *yes* to delete, or *menu* to keep it.')] };
   }
+
+  const typed = s.state !== 'delete_confirm' && typedButton(msg);
+  if (typed) return handle(s, { kind: 'button', buttonId: typed }, deps);
 
   switch (s.state) {
     case 'delete_confirm': {

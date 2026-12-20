@@ -364,3 +364,29 @@ test('webhook: "delete my data" then "yes" erases the stored session', async () 
     assert.match(t.sent.at(-1).reply.body, /deleted everything/);
   } finally { t.server.close(); }
 });
+
+// ---------- typed button names ----------
+test('flow: typing a button name works like tapping it, from any state (the "Mock defense" bug)', async () => {
+  // The exact case from the real chat: in the guides menu, the student typed "Mock defense".
+  let r = await handle({}, { kind: 'text', text: 'guide' });
+  assert.equal(r.session.state, 'guide_menu');
+  r = await handle(r.session, { kind: 'text', text: 'Mock defense' });
+  assert.equal(r.session.state, 'defence_wait_text');
+  assert.match(r.replies[0].body, /Paste one paragraph/);
+
+  for (const [typed, state] of [['mock defence', 'defence_wait_text'], ['Check my topic', 'topic_wait'], ['supervisor notes', 'notes'], ['Notes.', 'notes'], ['Data analysis', 'guide_section'], ['research methods', 'guide_section'], ['Chapter guide', 'guide_section']]) {
+    const x = await handle({ state: 'guide_menu', data: {}, notes: [] }, { kind: 'text', text: typed });
+    assert.equal(x.session.state, state, typed);
+  }
+});
+test('flow: typed names do not hijack a pasted paragraph, a topic, or the delete confirmation', async () => {
+  let r = await handle({}, { kind: 'button', buttonId: 'defence' });
+  r = await handle(r.session, { kind: 'text', text: 'We used data analysis on a sample of 120 students with a questionnaire, and the accuracy was 84.5%.' });
+  assert.equal(r.session.state, 'defence_q');
+  r = await handle({}, { kind: 'button', buttonId: 'topic' });
+  r = await handle(r.session, { kind: 'text', text: 'Data analysis of student dropout in one department' });
+  assert.equal(r.session.state, 'topic_wait');
+  r = await handle({ state: 'delete_confirm', data: {}, notes: [{ text: 'keep', done: false }] }, { kind: 'text', text: 'notes' });
+  assert.ok(!r.deleteData);
+  assert.match(r.replies[0].body, /Nothing was deleted/);
+});
