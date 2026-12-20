@@ -70,6 +70,8 @@ a:focus-visible, button:focus-visible, textarea:focus-visible, summary:focus-vis
     #fff; }
 .badge-soft { display: inline-flex; align-items: center; gap: .5rem; font-size: .85rem; font-weight: 600; color: var(--pp-blue); background: var(--pp-blue-soft); border: 1px solid #d3dcf3; padding: .35rem .85rem; border-radius: 999px; }
 .badge-soft .dot { width: .5rem; height: .5rem; border-radius: 50%; background: #e0a100; box-shadow: 0 0 0 3px rgba(224, 161, 0, .2); }
+.badge-soft .dot.live { background: #1fa463; box-shadow: 0 0 0 3px rgba(31, 164, 99, .22); animation: pp-pulse 2s ease-in-out infinite; }
+@keyframes pp-pulse { 50% { box-shadow: 0 0 0 6px rgba(31, 164, 99, .08); } }
 .display-title { font-size: clamp(2.3rem, 5.4vw, 3.7rem); font-weight: 800; line-height: 1.06; letter-spacing: -.035em; margin: 1.25rem 0 1.25rem; }
 .display-title .hl { color: var(--pp-blue); }
 .lead-text { font-size: 1.2rem; color: var(--pp-mute); max-width: 34rem; }
